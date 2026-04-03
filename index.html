@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParkU — Peer Parking for Students</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================
+       CSS CUSTOM PROPERTIES
+    ================================================ */
+    :root {
+      --primary:        #C1694F;
+      --primary-dark:   #A85540;
+      --primary-light:  #FAF0EC;
+      --primary-border: #EACEC6;
+
+      --bg:             #FAFAF7;
+      --bg-warm:        #F5F0EB;
+      --surface:        #FFFFFF;
+
+      --border:         #E8E3DC;
+      --border-light:   #F0EDE8;
+
+      --text-primary:   #1C1917;
+      --text-secondary: #6B6560;
+      --text-muted:     #A09A94;
+
+      --success:        #2D6A4F;
+      --success-light:  #E8F5EE;
+      --success-text:   #1A5C3A;
+      --warning:        #B17525;
+      --warning-light:  #FEF5E5;
+
+      --shadow-xs:  0 1px 2px rgba(28,25,23,0.06);
+      --shadow-sm:  0 2px 8px rgba(28,25,23,0.08), 0 1px 3px rgba(28,25,23,0.05);
+      --shadow-md:  0 4px 20px rgba(28,25,23,0.10), 0 2px 8px rgba(28,25,23,0.06);
+      --shadow-lg:  0 8px 40px rgba(28,25,23,0.12), 0 4px 16px rgba(28,25,23,0.06);
+      --shadow-hover: 0 14px 52px rgba(28,25,23,0.14), 0 4px 16px rgba(28,25,23,0.08);
+
+      --radius-sm:   8px;
+      --radius-md:   12px;
+      --radius-lg:   16px;
+      --radius-xl:   24px;
+      --radius-full: 9999px;
+
+      --font-serif:  'Fraunces', Georgia, serif;
+      --font-sans:   'DM Sans', -apple-system, sans-serif;
+
+      --ease:        0.2s ease;
+      --ease-slow:   0.35s ease;
+
+      --max-w:       1100px;
+      --nav-h:       64px;
+    }
+
+    /* ================================================
+       RESET & BASE
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { font-family: var(--font-sans); cursor: pointer; border: none; background: none; }
+    input { font-family: var(--font-sans); }
+
+    /* ================================================
+       TOP NAVIGATION
+    ================================================ */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(250,250,247,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 0 24px; height: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 21px; font-weight: 700;
+      color: var(--text-primary); text-decoration: none;
+      display: flex; align-items: center; gap: 9px;
+      letter-spacing: -0.3px;
+    }
+    .nav-logo-mark {
+      width: 34px; height: 34px;
+      background: var(--primary); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 17px; font-weight: 700;
+      font-family: var(--font-serif); flex-shrink: 0;
+    }
+    .nav-logo .u { color: var(--primary); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 9px 20px;
+      font-size: 14px; font-weight: 500;
+      color: var(--text-primary);
+      transition: all var(--ease);
+      white-space: nowrap;
+    }
+    .btn-outline:hover { border-color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+    .nav-avatar {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-full);
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; color: var(--text-secondary);
+      transition: all var(--ease); cursor: pointer;
+    }
+    .nav-avatar:hover { border-color: var(--text-primary); }
+
+    /* ================================================
+       TAB BAR
+    ================================================ */
+    .tab-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: var(--nav-h); z-index: 99;
+    }
+    .tab-bar-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+    }
+    .tab-btn {
+      padding: 14px 22px;
+      font-size: 14px; font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2.5px solid transparent;
+      transition: all var(--ease);
+      white-space: nowrap; display: flex; align-items: center; gap: 7px;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+    /* ================================================
+       SCREENS
+    ================================================ */
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeUp 0.22s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================================================
+       SCREEN 1 — HOME / SEARCH
+    ================================================ */
+    .hero {
+      background: var(--bg-warm);
+      background-image: radial-gradient(circle, rgba(193,105,79,0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding: 56px 24px 52px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary-light); border: 1px solid var(--primary-border);
+      color: var(--primary); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 13px; border-radius: var(--radius-full);
+      margin-bottom: 22px;
+    }
+    .hero-pill-dot {
+      width: 6px; height: 6px;
+      background: var(--primary); border-radius: 50%;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.2vw, 46px);
+      font-weight: 600; letter-spacing: -0.5px;
+      line-height: 1.18; color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+    .hero h1 em { font-style: italic; color: var(--primary); }
+    .hero-sub {
+      font-size: 16px; color: var(--text-secondary);
+      max-width: 460px; margin: 0 auto 34px;
+      line-height: 1.65;
+    }
+
+    /* Search box */
+    .search-box {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex; align-items: stretch;
+      max-width: 720px; margin: 0 auto;
+      overflow: hidden;
+    }
+    .search-field {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 14px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .search-field:last-of-type { border-right: none; }
+    .search-field label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-primary); margin-bottom: 3px;
+    }
+    .search-field input {
+      border: none; outline: none;
+      font-size: 14px; color: var(--text-secondary);
+      background: transparent; width: 100%;
+    }
+    .search-field input::placeholder { color: var(--text-muted); }
+    .search-btn {
+      background: var(--primary); color: white;
+      padding: 0 28px; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      transition: background var(--ease); white-space: nowrap;
+      border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+    }
+    .search-btn:hover { background: var(--primary-dark); }
+
+    /* Filters */
+    .filters-wrap {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 22px 24px 0;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 8px 16px; font-size: 13px; font-weight: 500;
+      color: var(--text-primary); cursor: pointer;
+      transition: all var(--ease); white-space: nowrap;
+    }
+    .chip:hover, .chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary); color: var(--primary);
+    }
+
+    /* Listings section */
+    .section {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+    .section-head {
+      display: flex; align-items: baseline;
+      justify-content: space-between; margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px; font-weight: 600; color: var(--text-primary);
+    }
+    .section-cta {
+      font-size: 13px; font-weight: 500; color: var(--primary);
+      cursor: pointer; text-decoration: none; transition: opacity var(--ease);
+    }
+    .section-cta:hover { opacity: 0.7; }
+
+    /* Spot cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .spot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+    }
+    .spot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-light);
+    }
+    .spot-card:hover .card-img { transform: scale(1.04); }
+
+    .card-img-wrap { position: relative; overflow: hidden; height: 182px; }
+    .card-img {
+      width: 100%; height: 100%;
+      object-fit: cover; background: var(--bg-warm);
+      transition: transform 0.35s ease;
+    }
+    .card-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(250,250,247,0.96);
+      border-radius: var(--radius-full);
+      padding: 4px 10px; font-size: 11px; font-weight: 600;
+      color: var(--text-primary); box-shadow: var(--shadow-xs);
+    }
+    .card-heart {
+      position: absolute; top: 10px; right: 10px;
+      width: 32px; height: 32px;
+      background: rgba(250,250,247,0.96); border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; box-shadow: var(--shadow-xs);
+      transition: all var(--ease); cursor: pointer;
+    }
+    .card-heart:hover { background: white; box-shadow: var(--shadow-sm); }
+    .card-heart.liked { color: var(--primary); }
+
+    .card-body { padding: 14px 16px 16px; }
+    .card-location {
+      font-size: 12.5px; color: var(--text-secondary);
+      margin-bottom: 5px; display: flex; align-items: center; gap: 3px;
+    }
+    .card-location strong { color: var(--text-primary); }
+    .card-title {
+      font-size: 15px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 7px; line-height: 1.3;
+    }
+    .card-rating {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;
+    }
+    .stars-sm { color: var(--primary); font-size: 12px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .card-price .muted { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+    .btn-sm {
+      background: var(--primary); color: white;
+      padding: 8px 15px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600;
+      transition: all var(--ease);
+    }
+    .btn-sm:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(193,105,79,0.38);
+    }
+
+    /* ================================================
+       SCREEN 2 — SPOT DETAIL
+    ================================================ */
+    .detail-hero-wrap { position: relative; overflow: hidden; }
+    .detail-hero {
+      width: 100%; height: 360px;
+      object-fit: cover; background: var(--bg-warm);
+      display: block;
+    }
+    .detail-back-btn {
+      position: absolute; top: 16px; left: 20px;
+      width: 40px; height: 40px;
+      background: rgba(250,250,247,0.96); border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; box-shadow: var(--shadow-sm);
+      cursor: pointer; transition: all var(--ease);
+    }
+    .detail-back-btn:hover { background: white; box-shadow: var(--shadow-md); }
+    .detail-photo-label {
+      position: absolute; bottom: 16px; right: 20px;
+      background: rgba(28,25,23,0.68); color: white;
+      padding: 5px 12px; border-radius: var(--radius-full);
+      font-size: 12.5px; font-weight: 500;
+    }
+
+    .detail-layout {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 36px 24px 56px;
+      display: grid; grid-template-columns: 1fr 340px; gap: 44px;
+      align-items: start;
+    }
+
+    /* Detail main */
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: 30px; font-weight: 600;
+      color: var(--text-primary); line-height: 1.18;
+      letter-spacing: -0.4px; margin-bottom: 14px;
+    }
+    .detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tag {
+      background: var(--bg-warm); border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 5px 13px; font-size: 13px; font-weight: 500; color: var(--text-secondary);
+    }
+    .detail-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+    .detail-meta .stars { color: var(--primary); }
+    .detail-meta strong { color: var(--text-primary); }
+    .detail-meta .dot { opacity: 0.35; }
+    .superhost {
+      background: var(--primary-light); color: var(--primary);
+      font-size: 12px; font-weight: 600;
+      padding: 3px 10px; border-radius: var(--radius-full);
+    }
+
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+    /* Host row */
+    .host-row { display: flex; align-items: center; gap: 14px; }
+    .host-avatar {
+      width: 52px; height: 52px; border-radius: var(--radius-full);
+      overflow: hidden; flex-shrink: 0; background: var(--bg-warm);
+    }
+    .host-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .host-name { font-size: 16px; font-weight: 600; margin-bottom: 3px; }
+    .host-meta { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+    .verified { background: var(--success-light); color: var(--success-text); font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: var(--radius-full); }
+
+    /* Amenities */
+    .sub-heading { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; }
+    .amenities { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .amenity { display: flex; align-items: center; gap: 12px; }
+    .amenity-icon {
+      width: 42px; height: 42px;
+      background: var(--bg-warm); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .amenity-name { font-size: 14px; font-weight: 600; }
+    .amenity-sub { font-size: 12px; color: var(--text-secondary); }
+
+    /* Calendar */
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-head {
+      text-align: center; font-size: 10.5px; font-weight: 700;
+      color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.05em; padding-bottom: 8px;
+    }
+    .cal-day {
+      text-align: center; padding: 9px 4px;
+      border-radius: var(--radius-sm); font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all var(--ease);
+    }
+    .cal-day:hover:not(.cal-day--off) { background: var(--primary-light); color: var(--primary); }
+    .cal-day--today { color: var(--primary); font-weight: 700; }
+    .cal-day--sel { background: var(--primary) !important; color: white !important; font-weight: 600; }
+    .cal-day--off { color: var(--border); cursor: not-allowed; text-decoration: line-through; }
+
+    /* Booking widget */
+    .booking-widget {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow-md);
+      position: sticky; top: calc(var(--nav-h) + 56px);
+    }
+    .widget-price-line {
+      font-family: var(--font-serif);
+      font-size: 26px; font-weight: 600;
+      color: var(--text-primary); margin-bottom: 3px;
+    }
+    .widget-price-line span { font-family: var(--font-sans); font-size: 15px; font-weight: 400; color: var(--text-secondary); }
+    .widget-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+
+    .widget-fields {
+      border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .wfield {
+      padding: 12px 14px;
+    }
+    .wfield:first-child { border-right: 1px solid var(--border); }
+    .wfield label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-primary); margin-bottom: 3px; }
+    .wfield input { border: none; outline: none; font-size: 14px; color: var(--text-secondary); background: transparent; width: 100%; }
+
+    .pricing-rows {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0; margin-bottom: 14px;
+    }
+    .p-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; }
+    .p-row:last-child { margin-bottom: 0; }
+    .p-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+
+    .btn-primary {
+      display: block; width: 100%;
+      background: var(--primary); color: white;
+      padding: 15px; border-radius: var(--radius-md);
+      font-size: 16px; font-weight: 600;
+      text-align: center; cursor: pointer;
+      transition: all var(--ease);
+      border: none; font-family: var(--font-sans);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 5px 18px rgba(193,105,79,0.38);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .widget-footnote { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
+    /* ================================================
+       SCREEN 3 — MY BOOKINGS
+    ================================================ */
+    .bookings-wrap {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+    .bookings-h { font-family: var(--font-serif); font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+    .bookings-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 36px; }
+
+    .list-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Map / active card */
+    .active-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+    .map-mock {
+      width: 100%; height: 200px;
+      background: linear-gradient(150deg, #DFF0DF 0%, #C8DFC8 40%, #D8EBD8 70%, #E6F0E6 100%);
+      position: relative; overflow: hidden;
+    }
+    /* CSS roads */
+    .road-h { position: absolute; left: 0; right: 0; height: 13px; background: rgba(255,255,255,0.75); }
+    .road-v { position: absolute; top: 0; bottom: 0; width: 13px; background: rgba(255,255,255,0.75); }
+    /* Blocks */
+    .block {
+      position: absolute; background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 3px;
+    }
+    .map-pin-lbl {
+      position: absolute; bottom: 14px; right: 14px;
+      background: white; border-radius: var(--radius-full);
+      padding: 4px 12px; font-size: 12px; font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-pin-marker {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -80%);
+      font-size: 30px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+      animation: mapBounce 2s ease-in-out infinite;
+    }
+    @keyframes mapBounce {
+      0%, 100% { transform: translate(-50%, -80%); }
+      50%       { transform: translate(-50%, -96%); }
+    }
+
+    .active-body {
+      padding: 16px 20px 20px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .thumb-md {
+      width: 74px; height: 74px;
+      border-radius: var(--radius-md); object-fit: cover;
+      background: var(--bg-warm); flex-shrink: 0;
+    }
+    .active-info { flex: 1; }
+    .active-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--success-light); color: var(--success-text);
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: var(--radius-full);
+      margin-bottom: 6px;
+    }
+    .active-status::before { content: ''; width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
+    .active-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .active-detail { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+    .btn-dir {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary); color: white;
+      padding: 9px 17px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600;
+      border: none; cursor: pointer; font-family: var(--font-sans);
+      transition: all var(--ease);
+    }
+    .btn-dir:hover { background: var(--primary-dark); }
+
+    /* Booking list */
+    .booking-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px; margin-bottom: 12px;
+      display: flex; align-items: flex-start; gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--ease); cursor: pointer;
+    }
+    .booking-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .booking-card:last-child { margin-bottom: 0; }
+    .thumb-sm { width: 80px; height: 80px; border-radius: var(--radius-md); object-fit: cover; background: var(--bg-warm); flex-shrink: 0; }
+    .booking-info { flex: 1; }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: var(--radius-full); margin-bottom: 5px;
+    }
+    .status-confirmed { background: var(--success-light); color: var(--success-text); }
+    .status-pending   { background: var(--warning-light); color: var(--warning); }
+    .booking-name  { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .booking-date  { font-size: 13px; color: var(--text-secondary); margin-bottom: 5px; }
+    .booking-price { font-size: 14px; font-weight: 600; }
+
+    /* ================================================
+       MOBILE VIEW TOGGLE BUTTON
+    ================================================ */
+    #view-toggle {
+      position: fixed;
+      top: 20px; right: 20px;
+      z-index: 1000;
+      display: flex; align-items: center; gap: 7px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px; font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    #view-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Mobile mode: outer page */
+    body.mobile-mode {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 72px 20px 80px;
+      min-height: 100vh;
+    }
+
+    /* App root: the scrollable container (phone frame in mobile) */
+    #app-root {
+      transition: border-radius 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.mobile-mode #app-root {
+      width: 390px;
+      height: 844px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-radius: 50px;
+      border: 2px solid #3a3a3a;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.06);
+      flex-shrink: 0;
+      scroll-behavior: smooth;
+    }
+    /* Hide scrollbar inside phone frame */
+    body.mobile-mode #app-root::-webkit-scrollbar { display: none; }
+    body.mobile-mode #app-root { scrollbar-width: none; }
+
+    /* Dynamic island notch */
+    #phone-notch {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg);
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    body.mobile-mode #phone-notch { display: flex; }
+    .notch-pill {
+      width: 118px; height: 30px;
+      background: #111;
+      border-radius: var(--radius-full);
+      margin-top: 4px;
+    }
+
+    /* In mobile mode, nav has no top border-radius (notch sits above it) */
+    body.mobile-mode .nav { border-radius: 0; }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 860px) {
+      .detail-layout { grid-template-columns: 1fr; gap: 28px; }
+      .booking-widget { position: static; }
+    }
+    @media (max-width: 640px) {
+      .search-box { flex-direction: column; border-radius: var(--radius-lg); }
+      .search-field { border-right: none; border-bottom: 1px solid var(--border); }
+      .search-btn { padding: 14px 20px; justify-content: center; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .amenities { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 12px 14px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- View mode toggle (fixed, outside app-root) -->
+<button id="view-toggle" onclick="toggleMobileView()">
+  <span id="toggle-icon">📱</span>
+  <span id="toggle-label">Mobile view</span>
+</button>
+
+<div id="app-root">
+
+<!-- Phone notch (visible only in mobile mode) -->
+<div id="phone-notch"><div class="notch-pill"></div></div>
+
+<!-- =============================================
+     TOP NAVIGATION
+============================================= -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="switchTab('home'); return false;">
+      <div class="nav-logo-mark">P</div>
+      Park<span class="u">U</span>
+    </a>
+    <div class="nav-right">
+      <button class="btn-outline" onclick="switchTab('home')">List your spot</button>
+      <div class="nav-avatar" title="Profile">MC</div>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================================
+     TAB BAR
+============================================= -->
+<div class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" onclick="switchTab('home')"    data-tab="home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Find Parking
+    </button>
+    <button class="tab-btn" onclick="switchTab('detail')"   data-tab="detail">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Spot Detail
+    </button>
+    <button class="tab-btn" onclick="switchTab('bookings')" data-tab="bookings">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      My Bookings
+    </button>
+  </div>
+</div>
+
+
+<!-- =============================================
+     SCREEN 1 — HOME / SEARCH
+============================================= -->
+<div class="screen active" id="screen-home">
+
+  <div class="hero">
+    <div class="hero-pill">
+      <div class="hero-pill-dot"></div>
+      Live at 12 California campuses
+    </div>
+    <h1>Park near campus,<br><em>stress-free.</em></h1>
+    <p class="hero-sub">Guaranteed spots from your neighbors — starting at $3/hr. No permits, no tickets, no circling.</p>
+
+    <div class="search-box">
+      <div class="search-field">
+        <label>Campus</label>
+        <input type="text" placeholder="e.g. SF State, UCLA, SJSU…">
+      </div>
+      <div class="search-field">
+        <label>Date</label>
+        <input type="text" placeholder="Thu, Apr 3">
+      </div>
+      <div class="search-field" style="border-right:none">
+        <label>Time</label>
+        <input type="text" placeholder="9:00 AM – 12:00 PM">
+      </div>
+      <button class="search-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-wrap">
+    <button class="chip active" onclick="filterClick(this)">All</button>
+    <button class="chip" onclick="filterClick(this)">💵 Under $5/hr</button>
+    <button class="chip" onclick="filterClick(this)">🚶 Walking distance</button>
+    <button class="chip" onclick="filterClick(this)">🏠 Covered</button>
+    <button class="chip" onclick="filterClick(this)">🕐 24/7 access</button>
+    <button class="chip" onclick="filterClick(this)">⚡ EV charging</button>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2 class="section-title">Spots near SF State</h2>
+      <span class="section-cta">View all 24 →</span>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Card 1 -->
+      <div class="spot-card" onclick="switchTab('detail')">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://picsum.photos/seed/parku-card1/420/290" alt="Private driveway">
+          <span class="card-badge">🏆 Top rated</span>
+          <button class="card-heart" onclick="toggleHeart(event,this)">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-location">📍 Sunset District &nbsp;·&nbsp; <strong>0.3 mi to SF State</strong></div>
+          <div class="card-title">Private Driveway — Quiet residential street</div>
+          <div class="card-rating">
+            <span class="stars-sm">★★★★★</span>
+            <strong>4.9</strong>
+            <span>· 28 reviews</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">$4<span class="muted">/hr</span> &nbsp;·&nbsp; <span class="muted">$18/day</span></div>
+            <button class="btn-sm" onclick="switchTab('detail'); event.stopPropagation()">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="spot-card" onclick="switchTab('detail')">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://picsum.photos/seed/parku-card2/420/290" alt="Covered garage">
+          <button class="card-heart" onclick="toggleHeart(event,this)">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-location">📍 Inner Sunset &nbsp;·&nbsp; <strong>0.5 mi to SF State</strong></div>
+          <div class="card-title">Covered garage spot — Secure building entry</div>
+          <div class="card-rating">
+            <span class="stars-sm">★★★★★</span>
+            <strong>4.8</strong>
+            <span>· 14 reviews</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">$5<span class="muted">/hr</span> &nbsp;·&nbsp; <span class="muted">$22/day</span></div>
+            <button class="btn-sm" onclick="switchTab('detail'); event.stopPropagation()">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="spot-card" onclick="switchTab('detail')">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://picsum.photos/seed/parku-card3/420/290" alt="Backyard slab">
+          <span class="card-badge">💵 Best value</span>
+          <button class="card-heart" onclick="toggleHeart(event,this)">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-location">📍 Excelsior District &nbsp;·&nbsp; <strong>0.8 mi to SF State</strong></div>
+          <div class="card-title">Backyard concrete slab — Easy in/out access</div>
+          <div class="card-rating">
+            <span class="stars-sm">★★★★☆</span>
+            <strong>4.6</strong>
+            <span>· 9 reviews</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">$3<span class="muted">/hr</span> &nbsp;·&nbsp; <span class="muted">$12/day</span></div>
+            <button class="btn-sm" onclick="switchTab('detail'); event.stopPropagation()">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="spot-card" onclick="switchTab('detail')">
+        <div class="card-img-wrap">
+          <img class="card-img" src="https://picsum.photos/seed/parku-card4/420/290" alt="Tandem driveway">
+          <button class="card-heart" onclick="toggleHeart(event,this)">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-location">📍 West Portal &nbsp;·&nbsp; <strong>1.1 mi to SF State</strong></div>
+          <div class="card-title">Tandem driveway — EV charging available</div>
+          <div class="card-rating">
+            <span class="stars-sm">★★★★★</span>
+            <strong>5.0</strong>
+            <span>· 6 reviews</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">$5<span class="muted">/hr</span> &nbsp;·&nbsp; <span class="muted">$24/day</span></div>
+            <button class="btn-sm" onclick="switchTab('detail'); event.stopPropagation()">Reserve</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- =============================================
+     SCREEN 2 — SPOT DETAIL
+============================================= -->
+<div class="screen" id="screen-detail">
+
+  <div class="detail-hero-wrap">
+    <img class="detail-hero" src="https://picsum.photos/seed/parku-hero-detail/1200/420" alt="Parking spot photo">
+    <button class="detail-back-btn" onclick="switchTab('home')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="detail-photo-label">📷 6 photos</span>
+  </div>
+
+  <div class="detail-layout">
+
+    <!-- LEFT COLUMN -->
+    <div>
+      <h1 class="detail-title">Private Driveway in the<br>Sunset District</h1>
+
+      <div class="detail-tags">
+        <span class="tag">📍 0.3 mi to SF State</span>
+        <span class="tag">🏠 Residential</span>
+        <span class="tag">1 spot</span>
+        <span class="tag">Sedan/SUV friendly</span>
+      </div>
+
+      <div class="detail-meta">
+        <span class="stars">★★★★★</span>
+        <strong>4.9</strong>
+        <span class="dot">·</span>
+        <span>28 reviews</span>
+        <span class="dot">·</span>
+        <span class="superhost">🏆 Superhost</span>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Host -->
+      <div class="host-row">
+        <div class="host-avatar">
+          <img src="https://picsum.photos/seed/host-carlos/100/100" alt="Host Carlos">
+        </div>
+        <div>
+          <div class="host-name">Hosted by Carlos M.</div>
+          <div class="host-meta">
+            <span class="verified">✓ Verified Host</span>
+            <span>· Member since 2023 · 42 trips hosted</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Amenities -->
+      <div class="sub-heading">What this spot offers</div>
+      <div class="amenities">
+        <div class="amenity">
+          <div class="amenity-icon">🏠</div>
+          <div>
+            <div class="amenity-name">Covered parking</div>
+            <div class="amenity-sub">Sheltered from weather</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <div class="amenity-icon">🕐</div>
+          <div>
+            <div class="amenity-name">24/7 access</div>
+            <div class="amenity-sub">Keypad entry code</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <div class="amenity-icon">⚡</div>
+          <div>
+            <div class="amenity-name">EV charging</div>
+            <div class="amenity-sub">Level 2 · J1772 plug</div>
+          </div>
+        </div>
+        <div class="amenity">
+          <div class="amenity-icon">📷</div>
+          <div>
+            <div class="amenity-name">Security camera</div>
+            <div class="amenity-sub">24/7 recorded</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Calendar -->
+      <div class="sub-heading">Availability — April 2025</div>
+      <div class="cal-grid">
+        <div class="cal-head">Sun</div>
+        <div class="cal-head">Mon</div>
+        <div class="cal-head">Tue</div>
+        <div class="cal-head">Wed</div>
+        <div class="cal-head">Thu</div>
+        <div class="cal-head">Fri</div>
+        <div class="cal-head">Sat</div>
+
+        <div class="cal-day cal-day--off">30</div>
+        <div class="cal-day cal-day--off">31</div>
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day cal-day--today cal-day--sel" onclick="calSelect(this)">3</div>
+        <div class="cal-day" onclick="calSelect(this)">4</div>
+        <div class="cal-day" onclick="calSelect(this)">5</div>
+
+        <div class="cal-day" onclick="calSelect(this)">6</div>
+        <div class="cal-day" onclick="calSelect(this)">7</div>
+        <div class="cal-day" onclick="calSelect(this)">8</div>
+        <div class="cal-day" onclick="calSelect(this)">9</div>
+        <div class="cal-day" onclick="calSelect(this)">10</div>
+        <div class="cal-day cal-day--off">11</div>
+        <div class="cal-day cal-day--off">12</div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN — Booking widget -->
+    <div>
+      <div class="booking-widget">
+        <div class="widget-price-line">$4 <span>/ hour</span></div>
+        <div class="widget-sub">★ 4.9 &nbsp;·&nbsp; 28 reviews</div>
+
+        <div class="widget-fields">
+          <div class="wfield">
+            <label>Date</label>
+            <input type="text" value="Thu, Apr 3">
+          </div>
+          <div class="wfield">
+            <label>Duration</label>
+            <input type="text" value="3 hours">
+          </div>
+        </div>
+
+        <div class="pricing-rows">
+          <div class="p-row"><span>$4.00 × 3 hours</span><span>$12.00</span></div>
+          <div class="p-row"><span>Service fee</span><span>$1.50</span></div>
+        </div>
+        <div class="p-total"><span>Total</span><span>$13.50</span></div>
+
+        <button class="btn-primary" onclick="switchTab('bookings')">Reserve Spot</button>
+        <p class="widget-footnote">You won't be charged yet &nbsp;·&nbsp; Free cancellation</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- =============================================
+     SCREEN 3 — MY BOOKINGS
+============================================= -->
+<div class="screen" id="screen-bookings">
+  <div class="bookings-wrap">
+
+    <h1 class="bookings-h">My Bookings</h1>
+    <p class="bookings-sub">Manage your upcoming and past parking reservations.</p>
+
+    <!-- Active Now -->
+    <div class="list-label">Active Now</div>
+    <div class="active-card">
+      <div class="map-mock">
+        <!-- CSS-drawn road grid -->
+        <div class="road-h" style="top:28%"></div>
+        <div class="road-h" style="top:54%"></div>
+        <div class="road-h" style="top:78%"></div>
+        <div class="road-v" style="left:18%"></div>
+        <div class="road-v" style="left:44%"></div>
+        <div class="road-v" style="left:68%"></div>
+        <!-- Blocks -->
+        <div class="block" style="top:8%;left:22%;width:18%;height:16%"></div>
+        <div class="block" style="top:8%;left:48%;width:14%;height:16%"></div>
+        <div class="block" style="top:36%;left:22%;width:14%;height:13%"></div>
+        <div class="block" style="top:36%;left:48%;width:16%;height:13%"></div>
+        <div class="block" style="top:62%;left:22%;width:18%;height:12%"></div>
+        <div class="block" style="top:8%;left:72%;width:18%;height:16%"></div>
+
+        <div class="map-pin-marker">📍</div>
+        <div class="map-pin-lbl">You are here</div>
+      </div>
+      <div class="active-body">
+        <img class="thumb-md" src="https://picsum.photos/seed/parku-active/200/200" alt="Active spot">
+        <div class="active-info">
+          <div class="active-status">Active now</div>
+          <div class="active-name">Private Driveway — Sunset District</div>
+          <div class="active-detail">Today · 9:00 AM – 12:00 PM &nbsp;·&nbsp; $13.50 paid</div>
+          <button class="btn-dir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Get Directions
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming -->
+    <div class="list-label" style="margin-top:32px">Upcoming Reservations</div>
+
+    <div class="booking-card">
+      <img class="thumb-sm" src="https://picsum.photos/seed/parku-bk1/200/200" alt="Booking 1">
+      <div class="booking-info">
+        <span class="status-badge status-confirmed">✓ &nbsp;Confirmed</span>
+        <div class="booking-name">Covered Garage — Inner Sunset</div>
+        <div class="booking-date">📅 Fri, Apr 4 &nbsp;·&nbsp; 8:00 AM – 5:00 PM</div>
+        <div class="booking-price">$22.00 &nbsp;<span style="font-weight:400;color:var(--text-secondary);font-size:13px">· Day rate</span></div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <img class="thumb-sm" src="https://picsum.photos/seed/parku-bk2/200/200" alt="Booking 2">
+      <div class="booking-info">
+        <span class="status-badge status-confirmed">✓ &nbsp;Confirmed</span>
+        <div class="booking-name">Backyard Slab — Excelsior District</div>
+        <div class="booking-date">📅 Mon, Apr 7 &nbsp;·&nbsp; 10:00 AM – 2:00 PM</div>
+        <div class="booking-price">$12.00 &nbsp;<span style="font-weight:400;color:var(--text-secondary);font-size:13px">· 4 hrs @ $3/hr</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+</div><!-- /#app-root -->
+
+
+<script>
+  /* ===== TAB SWITCHING ===== */
+  function switchTab(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    const btn = document.querySelector('[data-tab="' + name + '"]');
+    if (btn) btn.classList.add('active');
+    // Scroll to top: inside phone frame in mobile mode, else window
+    if (document.body.classList.contains('mobile-mode')) {
+      document.getElementById('app-root').scrollTop = 0;
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  /* ===== FILTER CHIPS ===== */
+  function filterClick(el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  /* ===== HEART TOGGLE ===== */
+  function toggleHeart(e, el) {
+    e.stopPropagation();
+    const liked = el.textContent.trim() === '♥';
+    el.textContent = liked ? '♡' : '♥';
+    el.classList.toggle('liked', !liked);
+  }
+
+  /* ===== CALENDAR SELECT ===== */
+  function calSelect(el) {
+    if (el.classList.contains('cal-day--off')) return;
+    document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('cal-day--sel'));
+    el.classList.add('cal-day--sel');
+  }
+
+  /* ===== MOBILE VIEW TOGGLE ===== */
+  function toggleMobileView() {
+    const isMobile = document.body.classList.toggle('mobile-mode');
+    document.getElementById('toggle-icon').textContent  = isMobile ? '🖥️' : '📱';
+    document.getElementById('toggle-label').textContent = isMobile ? 'Desktop view' : 'Mobile view';
+    // Reset scroll when switching modes
+    document.getElementById('app-root').scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
